@@ -1,11 +1,13 @@
 /* eslint-env jest */
 
 import request from "supertest";
+import { PrismaClient } from "@prisma/client";
 import app from "../app";
+
+const prisma = new PrismaClient();
 
 // Note: These tests require a running database (PostgreSQL with Prisma).
 // They are designed as integration tests that hit real endpoints.
-// For CI/CD, ensure DATABASE_URL is set and prisma migrate has been run.
 
 describe("Auth Endpoints", () => {
   const testUser = {
@@ -17,6 +19,18 @@ describe("Auth Endpoints", () => {
   };
 
   let authToken = "";
+
+  afterAll(async () => {
+    // Clean up test data to keep tests idempotent
+    try {
+      await prisma.user.deleteMany({
+        where: { email: { contains: "test-" } },
+      });
+    } catch (e) {
+      // Ignore cleanup errors
+    }
+    await prisma.$disconnect();
+  });
 
   it("POST /v1/auth/register - should register a new user", async () => {
     const res = await request(app)

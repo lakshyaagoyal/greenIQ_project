@@ -30,14 +30,12 @@ describe("API Smoke Tests", () => {
     expect(res.headers["x-content-type-options"]).toBeDefined();
   });
 
-  it("POST /find-complexity - should require prompt", async () => {
+  it("POST /v1/auth/register - should reject incomplete registration", async () => {
     const res = await request(app)
-      .post("/find-complexity")
-      .send({})
+      .post("/v1/auth/register")
+      .send({ email: "incomplete@test.com" })
       .set("Content-Type", "application/json");
 
-    // Expect an error since no prompt was sent
-    // The endpoint currently will throw an error
-    expect(res.status).toBe(500);
+    expect(res.status).toBe(400);
   });
 });

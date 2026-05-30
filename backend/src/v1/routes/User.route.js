@@ -13,7 +13,7 @@ import {
   createMaterialSchema,
   getMaterialsSchema,
 } from "../validators/material.validator";
-import { createTestSchema, deleteTestSchema, submitTestAnswersSchema } from "../validators/test.validator";
+import { createTestSchema, deleteTestSchema, submitTestAnswersSchema, addQuestionsSchema } from "../validators/test.validator";
 import { createCourseSchema } from "../validators/user.validator";
 import { bookMeetingSchema, confirmMeetingSchema } from "../validators/meeting.validator";
 import { createQuestionSchema, answerQuestionSchema, deleteQuestionParamsSchema } from "../validators/user.validator";
@@ -32,7 +32,7 @@ router.get(
   materialController.getMaterialByClass
 );
 router.post("/create-test", authMiddleware, validate(createTestSchema), testController.createTest);
-router.post("/add-questions", authMiddleware, testController.addQuestionsToTest);
+router.post("/add-questions", authMiddleware, validate(addQuestionsSchema), testController.addQuestionsToTest);
 router.post("/create-course", authMiddleware, validate(createCourseSchema), courseController.creatCourse);
 router.get(
   "/get-test",

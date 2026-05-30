@@ -14,6 +14,15 @@ export const createTestSchema = z.object({
   questions: z.array(questionSchema).optional(),
 });
 
+const addQuestionsBodySchema = z.object({
+  testId: z.string().min(1, "Test ID is required"),
+  questions: z
+    .array(questionSchema)
+    .min(1, "At least one question is required"),
+});
+
+export const addQuestionsSchema = addQuestionsBodySchema;
+
 export const deleteTestSchema = z.object({
   id: z.string().min(1, "Test ID is required"),
 });

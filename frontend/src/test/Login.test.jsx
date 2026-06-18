@@ -37,44 +37,47 @@ describe('Login Component', () => {
 
   it('renders the login form with email and password fields', () => {
     renderLogin()
-    // MUI TextField renders with role="textbox" and accessible name from label
-    const emailInput = screen.getByRole('textbox', { name: /email/i })
-    expect(emailInput).toBeInTheDocument()
-    
-    const passwordInput = screen.getByPlaceholderText(/enter a password/i)
-    expect(passwordInput).toBeInTheDocument()
+    expect(screen.getByText('Sign in to your account')).toBeInTheDocument()
+    // Email input (native, no htmlFor association — use placeholder)
+    expect(screen.getByPlaceholderText('you@example.com')).toBeInTheDocument()
+    // Password field
+    expect(screen.getByPlaceholderText('Enter your password')).toBeInTheDocument()
   })
 
-  it('renders the welcome heading', () => {
+  it('renders the GreenIQ branding', () => {
     renderLogin()
-    expect(screen.getByText(/welcome to greeniq/i)).toBeInTheDocument()
+    const brandElements = screen.getAllByText(/green/i)
+    expect(brandElements.length).toBeGreaterThan(0)
   })
 
-  it('displays a link/button to sign up', () => {
+  it('displays a link to sign up', () => {
     renderLogin()
-    expect(screen.getByText(/sign up/i)).toBeInTheDocument()
+    expect(screen.getByText(/create one/i)).toBeInTheDocument()
   })
 
   it('has a working password visibility toggle', async () => {
     renderLogin()
-    const passwordInput = screen.getByPlaceholderText(/enter a password/i)
+    const passwordInput = screen.getByPlaceholderText('Enter your password')
     expect(passwordInput).toHaveAttribute('type', 'password')
 
     const toggleButton = screen.getByRole('button', { name: /show password/i })
     await userEvent.click(toggleButton)
     expect(passwordInput).toHaveAttribute('type', 'text')
 
-    await userEvent.click(toggleButton)
+    // Toggle back
+    const hideButton = screen.getByRole('button', { name: /hide password/i })
+    await userEvent.click(hideButton)
     expect(passwordInput).toHaveAttribute('type', 'password')
   })
 
-  it('renders a Login submit button', () => {
+  it('renders a Sign In submit button', () => {
     renderLogin()
-    expect(screen.getByRole('button', { name: /login/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument()
   })
 
-  it('has the "New User? Sign up" navigation text', () => {
+  it('has role toggle between student and admin', () => {
     renderLogin()
-    expect(screen.getByText(/new user/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /student/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /admin\/staff/i })).toBeInTheDocument()
   })
 })

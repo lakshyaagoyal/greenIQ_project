@@ -11,4 +11,6 @@ const router = express.Router();
 router.post("/login", validate(loginSchema), loginController.login);
 router.post("/register", validate(registerSchema), loginController.register);
 router.post("/logout", authMiddleware, loginController.logout);
+router.post("/send-verification-code", loginController.sendVerificationCode);
+router.post("/verify-email", loginController.verifyEmail);
 export default router;

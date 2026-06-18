@@ -46,6 +46,11 @@ vi.mock('../api/user', () => ({
   GetUserQuery: () => ({ data: null }),
 }))
 
+// Mock useTheme
+vi.mock('../context/ThemeContext', () => ({
+  useTheme: () => ({ darkMode: false, toggleDarkMode: vi.fn() }),
+}))
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false } },
 })
@@ -58,6 +63,23 @@ const renderLanding = () =>
       </BrowserRouter>
     </QueryClientProvider>
   )
+
+// Mock window.matchMedia (used by Landing for dark mode detection)
+beforeAll(() => {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn().mockImplementation(query => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  })
+})
 
 describe('Landing Page', () => {
   beforeEach(() => {
@@ -94,9 +116,9 @@ describe('Landing Page', () => {
     expect(containers.length).toBeGreaterThanOrEqual(2)
   })
 
-  it('renders the User Reviews section heading', () => {
+  it('renders the Why Choose GreenIQ features section heading', () => {
     renderLanding()
-    expect(screen.getByText(/user reviews/i)).toBeInTheDocument()
+    expect(screen.getByText(/why choose greeniq/i)).toBeInTheDocument()
   })
 
   it('renders footer with copyright', () => {

@@ -5,12 +5,15 @@ import { AiOutlineTwitter } from "react-icons/ai";
 export const SocialLinks = [
   {
     icon: <AiOutlineTwitter />,
+    url: "https://twitter.com",
   },
   {
     icon: <FiInstagram />,
+    url: "https://instagram.com",
   },
   {
     icon: <FaFacebookF />,
+    url: "https://facebook.com",
   },
 ];
 export const Footer_1_Links = [
@@ -21,13 +24,28 @@ export const Footer_1_Links = [
   },
   {
     name: "ABOUT",
-    path: "/",
+    path: "/about",
+    protected: false,
+  },
+  {
+    name: "NOTICES",
+    path: "/notices",
+    protected: false,
+  },
+  {
+    name: "EXAMS",
+    path: "/exams",
+    protected: false,
+  },
+  {
+    name: "CONTACT",
+    path: "/contact",
     protected: false,
   },
   {
     name: "DASHBOARD",
-    path: "/dashboard",
-    protected: false,
+    path: "/login",
+    protected: true,
   },
 ];
 export const Footer_2_Links = [
@@ -43,7 +61,7 @@ export const Footer_2_Links = [
   },
   {
     name: "CONTACT US",
-    path: "/",
+    path: "/contact",
     protected: false,
   },
 ];
@@ -54,8 +72,28 @@ export const Navbar_Links = [
     protected: false,
   },
   {
-    name: "DASHBOARD",
-    path: "/dashboard",
+    name: "ABOUT",
+    path: "/about",
     protected: false,
+  },
+  {
+    name: "NOTICES",
+    path: "/notices",
+    protected: false,
+  },
+  {
+    name: "EXAMS",
+    path: "/exams",
+    protected: false,
+  },
+  {
+    name: "CONTACT",
+    path: "/contact",
+    protected: false,
+  },
+  {
+    name: "DASHBOARD",
+    path: "/login",
+    protected: true,
   },
 ];

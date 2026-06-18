@@ -154,13 +154,13 @@ function CreateTest() {
   };
 
   return (
-    <div className="base-container py-[5vh]">
-      <h1 className="text-3xl font-merri mb-6">Create a Test</h1>
+    <div className="base-container py-[5vh] dark:text-dark-text transition-colors duration-200">
+      <h1 className="text-3xl font-merri mb-6 dark:text-dark-text">Create a Test</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Left column: Test info */}
         <div>
-          <h2 className="text-xl font-semibold text-gray-700 mb-4">Test Details</h2>
+          <h2 className="text-xl font-semibold text-gray-700 dark:text-dark-text mb-4">Test Details</h2>
           <form className="font-comf space-y-4">
             <TextField
               name="title"
@@ -199,8 +199,8 @@ function CreateTest() {
 
           {/* Question count summary */}
           {questions.length > 0 && (
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <p className="text-sm font-medium text-blue-800">
+            <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800/30">
+              <p className="text-sm font-medium text-blue-800 dark:text-blue-300">
                 {questions.length} question{questions.length !== 1 ? "s" : ""} added
               </p>
               <ul className="mt-2 space-y-1">
@@ -242,7 +242,7 @@ function CreateTest() {
 
         {/* Right column: Question builder */}
         <div className="border-l lg:pl-8">
-          <h2 className="text-xl font-semibold text-gray-700 mb-4">
+          <h2 className="text-xl font-semibold text-gray-700 dark:text-dark-text mb-4">
             {editingIndex !== null ? "Edit Question" : "Add a Question"}
           </h2>
 
@@ -259,7 +259,7 @@ function CreateTest() {
 
             {/* Options */}
             <div>
-              <label className="block text-sm font-medium text-gray-600 mb-2">
+              <label className="block text-sm font-medium text-gray-600 dark:text-dark-muted mb-2">
                 Options * (select the correct answer)
               </label>
               {currentQuestion.options.map((opt, index) => (

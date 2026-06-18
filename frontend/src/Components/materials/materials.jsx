@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { getSubjectsQuery } from "../../api/material";
+import { useSubjectsQuery } from "../../api/material";
 import Leftbar from "../Leftbar";
 import { useNavigate } from "react-router";
-import Loading from "../Loading";
+import SkeletonLoader from "../SkeletonLoader";
 
 function Material() {
-  const data = getSubjectsQuery();
+  const data = useSubjectsQuery();
   const navigate = useNavigate();
   const [subjects, setsubjects] = useState([]);
   useEffect(() => {
@@ -41,9 +41,9 @@ function Material() {
               </div>
             ))
           ) : (
-            <>
-              <Loading />
-            </>
+            <div className="col-span-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <SkeletonLoader type="card" count={4} />
+            </div>
           )}
         </div>
       </div>

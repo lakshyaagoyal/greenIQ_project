@@ -17,9 +17,8 @@ vi.mock("react-hot-toast", () => ({
   toast: { success: vi.fn(), error: vi.fn() },
 }));
 
-// Correct path for Loading component from src/test/
-vi.mock("../Components/Loading", () => ({
-  default: () => <div data-testid="loading">Loading...</div>,
+vi.mock("../Components/SkeletonLoader", () => ({
+  default: ({ type, count }) => <div data-testid="loading">{type} skeleton ({count} items)</div>,
 }));
 
 const mockQuestions = {

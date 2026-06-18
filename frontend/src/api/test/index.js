@@ -20,7 +20,7 @@ const deleteTest = async (testId) => {
   const { data } = await AuthAPI().delete(`/user/delete-test?id=${testId}`);
   return data;
 };
-const getTestsQuery = () =>
+const useTestsQuery = () =>
   useQuery({
     queryKey: ["get-my-Tests"],
     queryFn: () => getMyTest(),
@@ -29,7 +29,7 @@ const getTestsQuery = () =>
       return res;
     },
   });
-const mentorTestQuery = () =>
+const useMentorTestsQuery = () =>
   useQuery({
     queryKey: ["get-mentor-Tests"],
     queryFn: () => getMentorTest(),
@@ -81,4 +81,4 @@ const addQuestionsToTest = async (testId, questions) => {
   return data;
 };
 
-export { createTest, mentorTestQuery, deleteTest, getTestsQuery, getTestQuestions, submitTestAnswers, getTestAttempts, addQuestionsToTest };
+export { createTest, useMentorTestsQuery, deleteTest, useTestsQuery, getTestQuestions, submitTestAnswers, getTestAttempts, addQuestionsToTest };

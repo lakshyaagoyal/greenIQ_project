@@ -1,9 +1,18 @@
-import OpenAI from "openai";
 import { customResponse } from "../../../utils/Response";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+let openai = null;
+
+function getOpenAI() {
+  if (!openai) {
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (apiKey) {
+      // Dynamically import to avoid crash at startup
+      const OpenAI = require("openai").default || require("openai");
+      openai = new OpenAI({ apiKey });
+    }
+  }
+  return openai;
+}
 
 const virtualMentor = {
   async openAianswer(req, res, next) {
@@ -17,8 +26,16 @@ const virtualMentor = {
         });
       }
 
-      const chatCompletion = await openai.chat.completions.create({
-        model: "gpt-3.5-turbo-0301",
+      const client = getOpenAI();
+      if (!client) {
+        return res.status(503).json({
+          success: false,
+          message: "AI assistant is not configured. Please set OPENAI_API_KEY.",
+        });
+      }
+
+      const chatCompletion = await client.chat.completions.create({
+        model: "gpt-3.5-turbo",
         messages: [{ role: "user", content: prompt }],
         max_tokens: 200,
       });

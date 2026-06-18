@@ -4,9 +4,9 @@ import Leftbar from "./Leftbar";
 
 const Newsfeed = () => {
   return (
-    <div className=" base-container py-[5vh] ">
+    <div className=" base-container py-[5vh] dark:text-dark-text transition-colors duration-200">
       <div>
-        <h2 className="text-3xl font-merri mb-5 m-3">News</h2>
+        <h2 className="text-3xl font-merri mb-5 m-3 dark:text-dark-text">News</h2>
       </div>
       <div className="flex flex-col items-center gap-4">
         <ScholarshipCard title="National Merit Scholarship" description="A prestigious scholarship for outstanding students from rural backgrounds. Covers full tuition and provides a monthly stipend for living expenses." />

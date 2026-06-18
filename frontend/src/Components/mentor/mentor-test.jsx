@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { AiFillEye } from 'react-icons/ai';
 
-import { mentorTestQuery } from "../../api/test";
-import Loading from "../Loading";
+import { useMentorTestsQuery } from "../../api/test";
+import SkeletonLoader from "../SkeletonLoader";
 import Error from "../Error";
 import Searchbox from "../SearchBox";
 import TestViewer from "../student/TestViewer";
 
 function Mentortest() {
-  const {  data, isLoading, isError } =  mentorTestQuery();
+  const {  data, isLoading, isError } =  useMentorTestsQuery();
 
   const [test, setTest] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -37,13 +37,15 @@ function Mentortest() {
     <div>
       {
         isLoading ? (
-          <div><Loading/></div>
-        ) : (
           <div className="base-container py-[5vh]">
-            <h1 className="text-3xl font-merri">Your Created Tests</h1>
+            <SkeletonLoader type="table" count={4} />
+          </div>
+        ) : (
+          <div className="base-container py-[5vh] dark:text-dark-text transition-colors duration-200">
+            <h1 className="text-3xl font-merri dark:text-dark-text">Your Created Tests</h1>
             <Searchbox text="Search for the test..." searchQuery={searchQuery} setSearchQuery={setSearchQuery}/>
             <hr className="my-5"/>
-            <div className="overflow-auto rounded-lg bg-green-100 text-center text-sm p-5">
+            <div className="overflow-auto rounded-lg bg-green-100 dark:bg-green-900/30 text-center text-sm p-5 transition-colors duration-200">
               <table className="font-comf w-full">
                 <thead>
                   <tr className="font-mono">

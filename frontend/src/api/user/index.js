@@ -28,6 +28,9 @@ const GetUserQuery = () =>
       const res = data.message;
       return res;
     },
+    // Skip query if no token is present (prevents 401 noise on public pages)
+    enabled: typeof window !== "undefined" && !!localStorage.getItem("token"),
+    retry: false,
   });
 
 export { GetUserQuery };

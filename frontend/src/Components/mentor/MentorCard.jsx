@@ -9,10 +9,10 @@ import ConfirmBooking from "./ConfirmBooking";
 function MentorCard({ id, name, phonenumber, email }) {
   const navigate = useNavigate();
   return (
-    <div className="bg-stone-300 m-10 w-96 p-5 h-full flex flex-col justify-center items-baseline rounded-md shadow-lg">
-      <h1 className="text-lg font-bold mb-2">Name: {name}</h1>
-      <div className="mb-2">Phone Number: {phonenumber}</div>
-      <div className="mb-4">Email: {email}</div>
+    <div className="bg-stone-300 dark:bg-dark-card m-10 w-96 p-5 h-full flex flex-col justify-center items-baseline rounded-md shadow-lg dark:shadow-gray-900/30 transition-colors duration-200">
+      <h1 className="text-lg font-bold mb-2 dark:text-dark-text">Name: {name}</h1>
+      <div className="mb-2 dark:text-dark-muted">Phone Number: {phonenumber}</div>
+      <div className="mb-4 dark:text-dark-muted">Email: {email}</div>
 
       <Button
         variant="contained"

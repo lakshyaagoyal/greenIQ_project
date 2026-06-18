@@ -30,13 +30,13 @@ function CreateMaterial() {
 
   return (
   
-      <div className="base-container py-[5vh]">
-        <h2 className="text-3xl font-merri">Create Material</h2>
+      <div className="base-container py-[5vh] dark:text-dark-text transition-colors duration-200">
+        <h2 className="text-3xl font-merri dark:text-dark-text">Create Material</h2>
         <form onSubmit={handleSubmit} className="base-container py-[5vh] w-3/4 font-comf ">
           <div className="mb-4">
             <label
               htmlFor="title"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 dark:text-dark-muted"
             >
               Title
             </label>
@@ -46,14 +46,14 @@ function CreateMaterial() {
               name="title"
               value={formData.title}
               onChange={handleChange}
-              className="mt-1 p-2 border rounded-md w-full"
+              className="mt-1 p-2 border dark:border-dark-border rounded-md w-full dark:bg-dark-card dark:text-dark-text"
               required
             />
           </div>
           <div className="mb-4">
             <label
               htmlFor="content"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 dark:text-dark-muted"
             >
               Content
             </label>
@@ -63,14 +63,14 @@ function CreateMaterial() {
               value={formData.content}
               onChange={handleChange}
               rows="4"
-              className="mt-1 p-2 border rounded-md w-full"
+              className="mt-1 p-2 border dark:border-dark-border rounded-md w-full dark:bg-dark-card dark:text-dark-text"
               required
             />
           </div>
           <div className="mb-4">
             <label
               htmlFor="classname"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 dark:text-dark-muted"
             >
               Class Name
             </label>
@@ -80,14 +80,14 @@ function CreateMaterial() {
               name="classname"
               value={formData.classname}
               onChange={handleChange}
-              className="mt-1 p-2 border rounded-md w-full"
+              className="mt-1 p-2 border dark:border-dark-border rounded-md w-full dark:bg-dark-card dark:text-dark-text"
               required
             />
           </div>
           <div className="mb-4">
             <label
               htmlFor="subjectname"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 dark:text-dark-muted"
             >
               Subject Name
             </label>
@@ -97,7 +97,7 @@ function CreateMaterial() {
               name="subjectname"
               value={formData.subjectname}
               onChange={handleChange}
-              className="mt-1 p-2 border rounded-md w-full"
+              className="mt-1 p-2 border dark:border-dark-border rounded-md w-full dark:bg-dark-card dark:text-dark-text"
               required
             />
           </div>

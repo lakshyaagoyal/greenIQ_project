@@ -28,4 +28,6 @@ export const createAuthAPI = () => {
   });
 };
 
+export const getApiUrl = () => BASE_URL.replace(/\/v1\/\/?$/, "");
+
 export default BASE_URL;

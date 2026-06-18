@@ -22,7 +22,7 @@ const getCoursesByClass = async (classname) => {
  * @param {string} classId - The class/grade identifier
  * @returns {Object} React Query result object with course data
  */
-const getCoursesQuery = (classId) =>
+const useCoursesQuery = (classId) =>
   useQuery({
     queryKey: ["courses", classId],
     queryFn: () => getCoursesByClass(classId),
@@ -32,4 +32,4 @@ const getCoursesQuery = (classId) =>
     },
   });
 
-export { getCoursesQuery };
+export { useCoursesQuery };

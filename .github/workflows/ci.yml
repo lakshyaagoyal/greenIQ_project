@@ -6,50 +6,44 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  backend-lint:
-    name: Backend Lint
+  lint:
+    name: Lint (${{ matrix.workspace }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        workspace: [backend, frontend]
     defaults:
       run:
-        working-directory: ./backend
+        working-directory: ./${{ matrix.workspace }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
           cache: "npm"
-          cache-dependency-path: ./backend/package-lock.json
+          cache-dependency-path: ./${{ matrix.workspace }}/package-lock.json
       - run: npm ci
       - run: npm run lint
 
-  frontend-lint:
-    name: Frontend Lint
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./frontend
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: "18"
-          cache: "npm"
-          cache-dependency-path: ./frontend/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-
-  frontend-build:
+  build:
     name: Frontend Build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: ./frontend
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
           cache: "npm"
           cache-dependency-path: ./frontend/package-lock.json
       - run: npm ci
@@ -58,24 +52,27 @@ jobs:
   frontend-tests:
     name: Frontend Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: ./frontend
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
           cache: "npm"
           cache-dependency-path: ./frontend/package-lock.json
       - run: npm ci
-      - name: Install Playwright browsers
-        run: npx playwright install chromium --with-deps
       - name: Run unit tests
         run: npm test
         env:
           CI: true
+      - name: Install Playwright browsers
+        if: ${{ !cancelled() }}
+        run: npx playwright install chromium --with-deps
       - name: Run E2E tests
+        if: ${{ !cancelled() }}
         run: npm run test:e2e
         env:
           CI: true
@@ -83,9 +80,10 @@ jobs:
   backend-tests:
     name: Backend Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
-        image: postgres:15-alpine
+        image: postgres:16-alpine
         env:
           POSTGRES_USER: greeniq
           POSTGRES_PASSWORD: greeniq_test
@@ -101,10 +99,10 @@ jobs:
       run:
         working-directory: ./backend
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
           cache: "npm"
           cache-dependency-path: ./backend/package-lock.json
       - run: npm ci

@@ -9,7 +9,7 @@ import favicon from "serve-favicon";
 
 import "./v1/config/env.config";
 
-import { authRoutes, userRoute } from "./v1/routes";
+import { authRoutes, userRoute, adminRoutes, attendanceRoutes, resultsRoutes, feesRoutes, noticesRoutes, facultyRoutes } from "./v1/routes";
 import testTakingRoutes from "./v1/routes/TestTaking.route";
 
 const limiter = rateLimit({
@@ -59,6 +59,12 @@ const apiVersion = "v1";
 app.use(`/${apiVersion}/auth`, authRoutes);
 app.use(`/${apiVersion}/user`, userRoute);
 app.use(`/${apiVersion}/user/test-taking`, testTakingRoutes);
+app.use(`/${apiVersion}/admin`, adminRoutes);
+app.use(`/${apiVersion}/attendance`, attendanceRoutes);
+app.use(`/${apiVersion}/results`, resultsRoutes);
+app.use(`/${apiVersion}/fees`, feesRoutes);
+app.use(`/${apiVersion}/notices`, noticesRoutes);
+app.use(`/${apiVersion}/faculty`, facultyRoutes);
 
 // 404 Handler
 app.use((req, res, next) => {

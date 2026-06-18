@@ -1,36 +1,45 @@
 import React, { useEffect, useState } from "react";
-import { getMentorsQuery, myRequestedMeetingsQuery } from "../../api/meetings";
+import { useMentorsQuery, useMyRequestedMeetings } from "../../api/meetings";
 import MentorCard from "../mentor/MentorCard";
 import BookedMeeting from "./BookedMeeting";
-import Loading from "../Loading";
+import SkeletonLoader from "../SkeletonLoader";
 import Error from "../Error";
 
 function Meeting() {
-  const data = getMentorsQuery();
-  const myrequestedmeetings = myRequestedMeetingsQuery();
-    const {  isLoading:Meetingloading, isError:Meetingerror } = myRequestedMeetingsQuery();
-    const {  isLoading:Mentorloading, isError:Mentorerror } = getMentorsQuery();
+  const data = useMentorsQuery();
+  const myrequestedmeetings = useMyRequestedMeetings();
+    const {  isLoading:Meetingloading, isError:Meetingerror } = useMyRequestedMeetings();
+    const {  isLoading:Mentorloading, isError:Mentorerror } = useMentorsQuery();
   const [meetings, setMeetings] = useState([]);
   const [bookedmeetings, setbookmeetings] = useState([]);
   useEffect(() => {
     setMeetings(data?.data);
     setbookmeetings(myrequestedmeetings.data);
   }, [myrequestedmeetings]);
-  if(Meetingerror){
+  if(Meetingerror || Mentorerror){
     return <div><Error/></div>
   }
-  if(Mentorerror){
-    return <div><Error/></div>
+  
+  if(Mentorloading || Meetingloading) {
+    return (
+      <div className="base-container py-[5vh] dark:text-dark-text transition-colors duration-200">
+        <h1 className="text-3xl font-merri dark:text-dark-text">Doubt Sessions (Book a 1:1 call)</h1>
+        <div className="mt-8">
+          <SkeletonLoader type="card" count={3} />
+        </div>
+      </div>
+    );
   }
+  
   return (
-    <div className="base-container py-[5vh] ">
+    <div className="base-container py-[5vh] dark:text-dark-text transition-colors duration-200">
       {/* <div className="w-1/4 h-screen ">
         <Leftbar />
       </div> */}
 
 
 
-          <h1 className="text-3xl font-merri">
+          <h1 className="text-3xl font-merri dark:text-dark-text">
             Doubt Sessions{"("}Book a 1:1 call{")"}
           </h1>
           

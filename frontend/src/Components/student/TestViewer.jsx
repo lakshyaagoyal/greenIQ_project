@@ -4,7 +4,7 @@ import {
   submitTestAnswers,
 } from "../../api/test";
 import toast from "react-hot-toast";
-import Loading from "../Loading";
+import SkeletonLoader from "../SkeletonLoader";
 
 /**
  * Modal that displays test questions and lets the student submit answers.
@@ -86,7 +86,7 @@ const TestViewer = ({ testId, testTitle, onClose }) => {
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-6">
           {loading ? (
-            <Loading />
+            <div className="p-6"><SkeletonLoader type="card" count={3} /></div>
           ) : result ? (
             <div className="text-center py-10">
               <div className="text-6xl mb-4">

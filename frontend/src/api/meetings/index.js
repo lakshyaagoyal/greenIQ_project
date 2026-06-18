@@ -59,7 +59,7 @@ const GetMentors = async () => {
  *
  * @returns {Object} React Query result with mentors data
  */
-const getMentorsQuery = () =>
+const useMentorsQuery = () =>
   useQuery({
     queryKey: ["mentors"],
     queryFn: () => GetMentors(),
@@ -74,7 +74,7 @@ const getMentorsQuery = () =>
  *
  * @returns {Object} React Query result with user's meetings
  */
-const myRequestedMeetingsQuery = () =>
+const useMyRequestedMeetings = () =>
   useQuery({
     queryKey: ["meetings"],
     queryFn: () => getMyRequestedMeetings(),
@@ -89,7 +89,7 @@ const myRequestedMeetingsQuery = () =>
  *
  * @returns {Object} React Query result with mentor's meetings
  */
-const getMentorMeetingsQuery = () =>
+const useMentorMeetings = () =>
   useQuery({
     queryKey: ["mentor-meetings"],
     queryFn: () => getMeetingsMentor(),
@@ -100,9 +100,9 @@ const getMentorMeetingsQuery = () =>
   });
 
 export {
-  getMentorsQuery,
+  useMentorsQuery,
   bookMeeting,
-  myRequestedMeetingsQuery,
-  getMentorMeetingsQuery,
+  useMyRequestedMeetings,
+  useMentorMeetings,
   updateMeetingMentor,
 };

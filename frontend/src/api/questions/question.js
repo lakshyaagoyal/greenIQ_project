@@ -34,7 +34,7 @@ const getAllquestionsInfo = async (searchText) => {
   }
 };
 
-const getAllquestionsInfoQuery = () =>
+const useAllQuestionsQuery = () =>
   useQuery({
     queryKey: ["questions"],
     queryFn: () => getAllquestionsInfo(""),
@@ -43,7 +43,7 @@ const getAllquestionsInfoQuery = () =>
     },
   });
 export {
-  getAllquestionsInfoQuery,
+  useAllQuestionsQuery,
   postQuestion,
   answerReply,
   deleteMyQuestion,

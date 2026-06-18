@@ -8,6 +8,7 @@ import { Line } from 'react-chartjs-2';
 import { Doughnut } from 'react-chartjs-2';
 
 import {Chart as chartjs} from 'chart.js/auto';
+import { useTheme } from '../../context/ThemeContext';
 
 
 const navigationLink=[
@@ -166,6 +167,27 @@ const options = {
 const month=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 
 const Classroom = () => {
+  const { darkMode } = useTheme();
+
+  const chartOptions = {
+    scales: {
+      x: {
+        grid: { color: darkMode ? 'rgba(148, 163, 184, 0.2)' : 'rgba(0,0,0,0.1)' },
+        ticks: { color: darkMode ? '#94a3b8' : '#666', stepSize: 9 },
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: darkMode ? 'rgba(148, 163, 184, 0.2)' : 'rgba(0,0,0,0.1)' },
+        ticks: { color: darkMode ? '#94a3b8' : '#666' },
+      },
+    },
+    plugins: {
+      legend: {
+        labels: { color: darkMode ? '#e2e8f0' : '#333' },
+      },
+    },
+  };
+
   const [chartData,setChartData]=useState({
     labels:classReport.map((data)=>data.class),
     datasets:[{
@@ -181,7 +203,8 @@ const Classroom = () => {
     datasets:[{
         label:"Class 1",
         data:class1.map((data)=>data.performance),
-        borderColor: 'red'
+        borderColor: 'red',
+        pointBackgroundColor: darkMode ? '#e2e8f0' : '#666',
         
     }]
 })
@@ -202,11 +225,11 @@ const [createdTopics,setCreatedTopics]=useState({
 })
 
   return (
-    <div className='base-container gap-20 py-[5vh]'>
+    <div className='base-container gap-20 py-[5vh] dark:text-dark-text transition-colors duration-200'>
         <div className='flex-row-center mb-10'>
          
                 {navigationLink.map((obj, id) => (
-                    <Link key={obj.name} to={obj.path} className='bg-green-200 h-[70px] px-2 gap-2 rounded-md w-[200px] font-comf text-sm flex flex-row justify-between items-center m-2'>
+                    <Link key={obj.name} to={obj.path} className='bg-green-200 dark:bg-green-900/30 h-[70px] px-2 gap-2 rounded-md w-[200px] font-comf text-sm flex flex-row justify-between items-center m-2 transition-colors'>
                         <img src={obj.icons} className='w-[50px]' alt={obj.name} />
                         {obj.name}
                    </Link>
@@ -214,14 +237,14 @@ const [createdTopics,setCreatedTopics]=useState({
        
         </div>
         <div className='flex-row-between space-x-2 w-full h-[220px]'>
-            <div className='w-2/6 h-full bg-slate-300 rounded-lg shadow-md p-5'>
-                <Bar data={chartData} options={options} />
+            <div className='w-2/6 h-full bg-slate-300 dark:bg-dark-card rounded-lg shadow-md dark:shadow-gray-900/30 p-5 transition-colors'>
+                <Bar data={chartData} options={chartOptions} />
             </div>
-            <div className='w-2/6 h-full bg-slate-300 rounded-lg shadow-md p-5'>
-                <Line data={chartAnalysis} options={options} />
+            <div className='w-2/6 h-full bg-slate-300 dark:bg-dark-card rounded-lg shadow-md dark:shadow-gray-900/30 p-5 transition-colors'>
+                <Line data={chartAnalysis} options={chartOptions} />
             </div>
-            <div className='w-2/6 h-full bg-slate-300 rounded-lg shadow-md p-5'>
-                <Doughnut data={createdTopics} options={options} />
+            <div className='w-2/6 h-full bg-slate-300 dark:bg-dark-card rounded-lg shadow-md dark:shadow-gray-900/30 p-5 transition-colors'>
+                <Doughnut data={createdTopics} options={chartOptions} />
             </div>
             
         </div>
@@ -230,7 +253,7 @@ const [createdTopics,setCreatedTopics]=useState({
 
             <div className='flex flex-col justify-center items-center gap-5'>
                 {navigationLink.map((obj) => (
-                    <div key={obj.name} className="p-5 rounded-lg font-comf w-5/6 bg-green-200 text-sm flex-row-between">
+                    <div key={obj.name} className="p-5 rounded-lg font-comf w-5/6 bg-green-200 dark:bg-green-900/30 text-sm flex-row-between transition-colors">
                         <div className="font-semibold gap-2">
                             <p>Class : 5</p>
                             <p>Subject: Environmental Science</p>

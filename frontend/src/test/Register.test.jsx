@@ -34,45 +34,61 @@ describe('Register Component', () => {
     localStorage.clear()
   })
 
-  it('renders form with password fields', () => {
+  it('renders the heading and sign-in link', () => {
     renderRegister()
-    // Use placeholder text which is reliably rendered by MUI TextField
-    const passwordInput = screen.getByPlaceholderText(/enter a password/i)
-    const confirmInput = screen.getByPlaceholderText(/confirm your password/i)
-    expect(passwordInput).toBeInTheDocument()
-    expect(confirmInput).toBeInTheDocument()
+    // 'Create Account' appears both in the h1 heading and the submit button
+    const createAccountElements = screen.getAllByText('Create Account')
+    expect(createAccountElements.length).toBeGreaterThanOrEqual(2)
+    expect(screen.getByText('Sign In')).toBeInTheDocument()
   })
 
-  it('renders the register heading and sign in link', () => {
+  it('renders all form fields with correct placeholders', () => {
     renderRegister()
-    // There are multiple elements matching "Register" (heading + button), so use getAllByText
-    const registerElements = screen.getAllByText(/register/i)
-    expect(registerElements.length).toBeGreaterThanOrEqual(1)
-    expect(screen.getByText(/sign in/i)).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Enter your full name')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('e.g., Class 10, Grade A')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Enter 10-digit phone number')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('you@example.com')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Create a password (min. 6 characters)')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Re-enter your password')).toBeInTheDocument()
+  })
+
+  it('has password fields hidden by default', () => {
+    renderRegister()
+    const passwordInput = screen.getByPlaceholderText('Create a password (min. 6 characters)')
+    const confirmInput = screen.getByPlaceholderText('Re-enter your password')
+    expect(passwordInput).toHaveAttribute('type', 'password')
+    expect(confirmInput).toHaveAttribute('type', 'password')
   })
 
   it('has working password visibility toggles', async () => {
     renderRegister()
-    const passwordInput = screen.getByPlaceholderText(/enter a password/i)
-    const confirmInput = screen.getByPlaceholderText(/confirm your password/i)
+    const passwordInput = screen.getByPlaceholderText('Create a password (min. 6 characters)')
+    const confirmInput = screen.getByPlaceholderText('Re-enter your password')
 
-    expect(passwordInput).toHaveAttribute('type', 'password')
-    expect(confirmInput).toHaveAttribute('type', 'password')
+    // Both password fields should have a toggle button with "Show password" label
+    const showToggles = screen.getAllByLabelText('Show password')
+    expect(showToggles).toHaveLength(2)
 
-    // Both password fields have a "Show password" toggle button
-    const toggles = screen.getAllByRole('button', { name: /show password/i })
-    expect(toggles).toHaveLength(2)
-
-    await userEvent.click(toggles[0])
+    await userEvent.click(showToggles[0])
     expect(passwordInput).toHaveAttribute('type', 'text')
 
-    await userEvent.click(toggles[1])
+    await userEvent.click(showToggles[1])
     expect(confirmInput).toHaveAttribute('type', 'text')
+
+    // Toggle labels should now be "Hide password"
+    const hideToggles = screen.getAllByLabelText('Hide password')
+    expect(hideToggles).toHaveLength(2)
   })
 
-  it('renders a register submit button', () => {
+  it('renders a submit button with "Create Account" text', () => {
     renderRegister()
-    const registerBtns = screen.getAllByRole('button', { name: /register/i })
-    expect(registerBtns.length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByRole('button', { name: /create account/i })).toBeInTheDocument()
+  })
+
+  it('renders footer navigation links', () => {
+    renderRegister()
+    expect(screen.getByText('Home')).toBeInTheDocument()
+    expect(screen.getByText('About')).toBeInTheDocument()
+    expect(screen.getByText('Contact')).toBeInTheDocument()
   })
 })

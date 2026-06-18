@@ -44,7 +44,7 @@ const createMaterial = async (formdata) => {
  *
  * @returns {Object} React Query result with subjects data
  */
-const getSubjectsQuery = () =>
+const useSubjectsQuery = () =>
   useQuery({
     queryKey: ["get-subjects"],
     queryFn: () => getallSubjects(),
@@ -54,4 +54,4 @@ const getSubjectsQuery = () =>
     },
   });
 
-export { getmaterial, getSubjectsQuery, createMaterial };
+export { getmaterial, useSubjectsQuery, createMaterial };

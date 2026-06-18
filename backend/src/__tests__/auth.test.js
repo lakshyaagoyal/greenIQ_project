@@ -40,8 +40,8 @@ describe("Auth Endpoints", () => {
 
     expect(res.status).toBe(201);
     expect(res.body.message).toBe("User created successfully");
-    expect(res.body.createduser).toBeDefined();
-    expect(res.body.createduser.email).toBe(testUser.email);
+    expect(res.body.user).toBeDefined();
+    expect(res.body.user.email).toBe(testUser.email);
   });
 
   it("POST /v1/auth/register - should reject duplicate email", async () => {

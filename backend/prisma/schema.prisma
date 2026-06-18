@@ -6,18 +6,20 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
 model Class {
   id           String     @id @default(cuid())
-  name         String
+  name         String     @unique
   subjects     Subject[]
   extraCourses Course[]
   tests        Test[]
   users        User[]
   Material     Material[]
+  Attendance   Attendance[]
+  Notices      Notice[]
 }
 
 model Subject {
@@ -26,9 +28,9 @@ model Subject {
   classId String
   class   Class  @relation(fields: [classId], references: [id])
 
-  tests     Test[]
-  users     User[]
-  materials Material[]
+  tests      Test[]
+  users      User[]
+  materials  Material[]
 }
 
 model Material {
@@ -41,16 +43,19 @@ model Material {
   classId   String
   class     Class   @relation(fields: [classId], references: [id])
   userId    String
+  createdAt DateTime @default(now())
 }
 
 model User {
   id              String     @id @default(cuid())
   name            String
   email           String     @unique
-  classname       String
+  classname       String     @default("")
   password        String
   phonenumber     String     @unique
-  role            String     @default("student")
+  role            String     @default("student") // student, mentor/teacher, admin
+  emailVerified   Boolean    @default(false)
+  verificationCode String?
   classes         Class[]
   subjects        Subject[]
   Course          Course[]
@@ -61,27 +66,121 @@ model User {
   Answer          Answer[]
   Material        Material[]
   attempts        TestAttempt[]
+  Attendance      Attendance[]
+  ActivityLog     ActivityLog[]
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
+model Attendance {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id])
+  classId   String
+  class     Class    @relation(fields: [classId], references: [id])
+  date      DateTime @default(now())
+  status    String   // PRESENT, ABSENT, LATE, EXCUSED
+  markedBy  String?
+  createdAt DateTime @default(now())
+}
+
+model Result {
+  id         String   @id @default(cuid())
+  studentId  String
+  examName   String
+  subject    String
+  marksObtained Float
+  totalMarks     Float
+  grade      String?
+  examDate   DateTime @default(now())
+  semester   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Fee {
+  id          String   @id @default(cuid())
+  studentId   String
+  studentName String?
+  feeType     String   // TUITION, EXAM, LAB, LIBRARY, SPORTS, HOSTEL, TRANSPORT, OTHER
+  amount      Float
+  paidAmount  Float    @default(0)
+  dueDate     DateTime?
+  status      String   @default("PENDING") // PENDING, PARTIAL, PAID, OVERDUE
+  paymentDate DateTime?
+  transactionId String?
+  semester    String?
+  academicYear String?
+  remarks     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Faculty {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  phone       String?
+  department  String?
+  designation String?  // Professor, Associate Professor, Assistant Professor
+  education   String?  // Qualifications
+  bio         String?
+  image       String?  // Profile image URL
+  courses     Int      @default(0)
+  students    Int      @default(0)
+  expertise   String?  // Areas of expertise (comma separated)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Notice {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  type      String   @default("GENERAL") // GENERAL, EXAM, FEE, EVENT, HOLIDAY, IMPORTANT
+  priority  String   @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  authorId  String?
+  author    String?
+  classId   String?
+  class     Class?   @relation(fields: [classId], references: [id])
+  targetRole String? // student, mentor, admin, all
+  attachments String?
+  published Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  resource  String?
+  details   String?
+  createdAt DateTime @default(now())
 }
 
 model Meeting {
-  id       String  @id @default(cuid())
-  host     User    @relation("host", fields: [hostId], references: [id])
-  guest    User    @relation("guest", fields: [guestId], references: [id])
-  hostId   String
-  guestId  String
-  status   String
-  notes    String?
-  duration Int?
-  type     String?
-  location String?
-  dates    Date[]
+  id        String   @id @default(cuid())
+  hostId    String
+  guestId   String
+  host      User     @relation("host", fields: [hostId], references: [id])
+  guest     User     @relation("guest", fields: [guestId], references: [id])
+  status    String   @default("requested") // requested, confirmed, cancelled, completed
+  notes     String?
+  duration  Int?
+  type      String?
+  location  String?
+  dates     Date[]
+  createdAt DateTime @default(now())
 }
 
 model Date {
   id        String   @id @default(cuid())
   date      DateTime
-  meeting   Meeting  @relation(fields: [meetingId], references: [id])
   meetingId String
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
 }
 
 model Question {
@@ -111,17 +210,17 @@ model Course {
   owner       User   @relation(fields: [userId], references: [id])
   userId      String
   description String
-  img         String
+  img         String @default("")
   class       Class  @relation(fields: [classId], references: [id])
   classId     String
 }
 
 model Test {
   id          String         @id @default(cuid())
-  description String
+  description String         @default("")
   title       String         @unique
   mentorId    String
-  assetUrl    String[]
+  assetUrl    String   @default("")
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
   owner       User           @relation(fields: [mentorId], references: [id])
@@ -134,23 +233,23 @@ model Test {
 }
 
 model TestQuestion {
-  id        String @id @default(cuid())
-  testId    String
-  test      Test   @relation(fields: [testId], references: [id], onDelete: Cascade)
-  question  String
-  options   Json   // Array of answer options
+  id            String @id @default(cuid())
+  testId        String
+  test          Test   @relation(fields: [testId], references: [id], onDelete: Cascade)
+  question      String
+  options       String   // JSON array of answer options
   correctAnswer String
-  order     Int    @default(0)
+  order         Int    @default(0)
 }
 
 model TestAttempt {
-  id        String   @id @default(cuid())
-  testId    String
-  test      Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
-  score     Int      @default(0)
-  total     Int      @default(0)
-  answers   Json     // Array of { questionId, answer, isCorrect }
+  id          String   @id @default(cuid())
+  testId      String
+  test        Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  score       Int      @default(0)
+  total       Int      @default(0)
+  answers     String   // JSON array of { questionId, answer, isCorrect }
   completedAt DateTime @default(now())
 }

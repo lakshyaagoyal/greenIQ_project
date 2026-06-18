@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from "react";
 import {
-  getMentorMeetingsQuery,
+  useMentorMeetings,
   updateMeetingMentor,
 } from "../../api/meetings";
 import { format } from "date-fns";
 import { Button } from "@mui/material";
 import Error from "../Error";
-import Loading from "../Loading";
+import SkeletonLoader from "../SkeletonLoader";
 
-function Meetings() {
-  const {  isLoading, isError } =  getMentorMeetingsQuery();
-
-  const meetings = getMentorMeetingsQuery();
+function Meetings() {  const {  isLoading, isError } =  useMentorMeetings();
+  const meetings = useMentorMeetings();
   const [status, setstatus] = useState("");
   const [meet, setmeet] = useState([]);
   const confirmMeeting = async (meetingId) => {
@@ -28,11 +26,13 @@ function Meetings() {
   return (
     <>
     {isLoading?(
-      <div> <Loading/></div>
+      <div className="base-container py-[5vh]">
+        <SkeletonLoader type="list" count={4} />
+      </div>
     ):(
-    <div className="base-container py-[5vh] ">
+    <div className="base-container py-[5vh] dark:text-dark-text transition-colors duration-200">
 
-      <div className="my-5 font-merri text-3xl ">
+      <div className="my-5 font-merri text-3xl dark:text-dark-text">
         Your Meetings ({meet?.length})
       </div>
 
@@ -42,7 +42,7 @@ function Meetings() {
           meet?.map((meeting) => (
             <div
               key={meeting.id}
-              className={`p-5 rounded-lg font-comf  w-5/6 ${meeting.status=="confirmed"?'bg-green-200':'bg-orange-100'} text-sm flex-row-between`}
+              className={`p-5 rounded-lg font-comf w-5/6 ${meeting.status=="confirmed"?'bg-green-200 dark:bg-green-900/30':'bg-orange-100 dark:bg-orange-900/30'} text-sm flex-row-between dark:text-dark-text transition-colors`}
             >
                 <div className=" font-semibold gap-2">
                   <p>Student Name : {meeting.host.name}</p>
